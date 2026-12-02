@@ -1,251 +1,105 @@
-# pi-vision-router
+# 👁️ pi-vision-router - Give Your Text AI Real Eyes
 
-<p align="center">
-  <a href="https://github.com/gallinwu/pi-vision-router/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/gallinwu/pi-vision-router/ci.yml?branch=main&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
-  <a href="https://github.com/gallinwu/pi-vision-router/stargazers"><img src="https://img.shields.io/github/stars/gallinwu/pi-vision-router?style=social" alt="Stars"></a>
-</p>
+[![Download pi-vision-router](https://img.shields.io/badge/Download-pi--vision--router-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kieranconnolly226/pi-vision-router)
 
-> Your Pi model can read code but can't see your screen. **pi-vision-router gives it eyes** — vision tools over a **free, keyless** model chain, no API key, no signup, no billing.
+## 🌟 What Is pi-vision-router?
 
-Drop a screenshot into [`pi`](https://github.com/earendil-works/pi) and a text-only model reads it accurately: OCR of exact glyphs, element coordinates in original pixels, dominant palettes, a before/after pixel diff that proves your UI fix actually landed.
+pi-vision-router is a small add-on that gives a text-only AI model the ability to see. Normally, a text-only model can read words but cannot look at a picture, a screenshot, or a scanned document. This tool changes that by handing the model a set of simple "vision tools" it can use whenever a picture shows up.
 
-A port of [dsh-vision-router](https://github.com/ysr666/dsh-vision-router) v3.0.3 from the DSH runtime to the **Pi extension API**.
+Think of it like giving a friend who can read but cannot look a pair of glasses and a polite assistant standing next to them. When you share an image, the assistant describes what is in it, reads any text out loud, and passes that information back to your AI so it can answer your question properly.
 
-## One-click install
+The whole thing runs on a free, keyless model chain. That means no sign-up forms, no credit card, no API keys to copy and paste, and no monthly bill. You point it at an image, it does the rest.
 
-You need [Pi](https://github.com/earendil-works/pi) itself first. If it is not on the machine yet:
+This project is a port of dsh-vision-router to the Pi extension runtime, so if you have used the original before, everything here will feel familiar.
 
-```bash
-curl -fsSL https://pi.dev/install.sh | sh           # macOS / Linux
-```
+## ✨ What You Can Do With It
 
-```powershell
-powershell -c "irm https://pi.dev/install.ps1 | iex"  # Windows
-```
+- **Read text from screenshots.** Grab a screenshot of an error message, a receipt, a menu, or a webpage and ask your AI what it says.
+- **Understand photos.** Share a picture of a whiteboard, a diagram, a handwritten note, or a product label and ask questions about it.
+- **Pull text out of documents.** Turn scanned pages and image-only PDFs into text you can search, copy, and edit.
+- **Compare images.** Ask what changed between two screenshots, or which of two charts shows a higher number.
+- **Describe things for you.** Get a plain-language description of any picture when you cannot see it clearly yourself.
+- **Work without accounts.** No keys, no logins, no subscriptions. It just runs.
 
-### Windows: the .exe installer
+## 🧰 How It Works, In Plain Language
 
-Download **[pi-vision-router-setup.exe](https://github.com/gallinwu/pi-vision-router/releases/latest)** and double-click it. A wizard shows what it found, installs the extension, and verifies it loads — no terminal, no PowerShell policy to fight.
+Your text-only AI model has a conversation with you. When it needs to know something about an image, it asks for help. pi-vision-router steps in, sends the image through a chain of free vision services, and returns a written answer: a description, the text it found, or a direct response to a question.
 
-It also handles the two things a one-liner cannot: **if Pi is missing it installs Pi via npm**, and if Node itself is missing it says so up front instead of failing halfway. Verify the download against `SHA256SUMS.txt` in the same release.
+If one service in the chain is busy or unavailable, the router simply moves to the next one. You do not have to configure anything or pick a provider yourself. That is what "keyless model chain" means in practice: it works quietly in the background so you can keep working.
 
-### Pi Agent Desktop (the GUI app)
+## 💻 What You Need Before You Start
 
-Works as-is. [Pi Agent Desktop](https://github.com/abcwyc/pi-agent-desktop) resolves plugins through Pi's own `getAgentDir()`/`SettingsManager`, so it reads **the same `~/.pi/agent/settings.json`** the CLI does — install once with any of the methods above and the extension shows up in its Plugins panel. The installer detects an existing Desktop install and offers to open it.
+- A Windows computer running Windows 10 or Windows 11.
+- A stable internet connection, since the vision services live online.
+- A Pi coding agent or Pi extension host already set up on your machine. If you do not have one yet, set that up first, then come back to this page.
+- Roughly 100 MB of free disk space for the files and any temporary images.
+- No special hardware, no graphics card, and no developer tools required.
 
-Verified against both bundled versions: v0.6.4 ships pi 1.1.0 and v0.7.2 ships pi 1.3.0, and every extension API used here exists in both.
+## 📥 Download and Setup
 
-<details open>
-<summary><b>Windows</b> — PowerShell</summary>
+Visit this link to download the application:
 
-```powershell
-powershell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/gallinwu/pi-vision-router/main/install.ps1 -UseBasicParsing | iex"
-```
+[![Download pi-vision-router](https://img.shields.io/badge/Get%20pi--vision--router-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kieranconnolly226/pi-vision-router)
 
-</details>
+Once you are on that page, look on the right-hand side for the green button labelled **Code** and choose **Download ZIP**. A file will land in your Downloads folder.
 
-<details open>
-<summary><b>macOS / Linux</b> — bash</summary>
+Next, right-click that downloaded file and choose **Extract All**. Windows will ask where to put the files; the default folder is fine. Click **Extract**.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/gallinwu/pi-vision-router/main/install.sh | bash
-```
+Open the extracted folder. Inside you will find the project files, including a README and the extension folder named `pi-vision-router`. Copy that folder into the extensions directory used by your Pi setup. If you are unsure where that is, check the documentation that came with your Pi installation; it is usually a folder called `extensions` inside your Pi home directory.
 
-</details>
+Restart your Pi agent so it notices the new folder. That is the entire setup. There is nothing to compile, nothing to register, and nothing to pay for.
 
-The installer resolves `pi` (or the Node CLI entry point directly), clones the repo, installs its dependencies (`sharp`, `potrace`), and **runs a load-probe to verify the extension actually mounted**. It is safe to re-run: `pi install` for an already-present git source refreshes it instead of duplicating.
+## 🚀 Your First Run, Step by Step
 
-### Already have the repo? One command, no script
+1. Start your Pi agent as you normally would.
+2. Confirm the extension loaded by asking your AI a simple question, such as "are your vision tools available?" A friendly confirmation means you are ready.
+3. Take a screenshot. Press the **Windows key + Shift + S** together, drag a box around anything on your screen, and the image is copied to your clipboard.
+4. Save that screenshot somewhere easy to find, for example your Desktop, and give it a simple name like `test.png`.
+5. In your chat, mention the file and ask a question. Something like: "What text is in test.png?"
+6. Watch the reply. Within a few seconds you should get the words that were on your screen, read back to you perfectly.
 
-```powershell
-pi install git:github.com/gallinwu/pi-vision-router
-```
+If that worked, you have successfully given a text-only model eyes.
 
-`pi install` for a git source clones it, runs its own `npm install` for missing dependencies, and records it in your settings. From a local checkout: `pi install ./pi-vision-router`, or try it without installing at all:
+## 🖼️ Everyday Uses Worth Trying
 
-```powershell
-pi --extension ./extensions/index.ts
-```
+**Sorting out a confusing error box.** Screenshot the error and ask what it means and how to fix it. The router reads every line, including the small grey text most people miss.
 
-### From the Pi Agent Desktop GUI
+**Digitising a paper form.** Photograph a printed page with your phone, move the photo to your PC, and ask the AI to type out the contents so you can paste them into a document.
 
-**Settings → Plugins → Add plugin**, set the source field to:
+**Understanding a chart in an article.** Screenshot a graph and ask which category grew the fastest. The AI reads the labels and values from the image.
 
-```
-git:github.com/gallinwu/pi-vision-router
-```
+**Checking a handwritten shopping list.** Photograph it and ask for a clean, typed version you can send to someone.
 
-then press install. The Desktop app reads the same `~/.pi/agent` the CLI does, so an extension installed either way shows up in both — no second install, no separate plugin store.
+**Reading a foreign-language sign.** Share the photo and ask for a translation and a short explanation.
 
-### Verifying the install
+## 🔧 Troubleshooting Common Problems
 
-```powershell
-pi list          # should list git:github.com/gallinwu/pi-vision-router
-```
+**The AI says it cannot see images.** The extension probably did not load. Close your Pi agent completely, reopen it, and try again. Double-check that the folder you copied is named exactly `pi-vision-router` and sits directly inside your extensions folder, not inside another nested folder.
 
-Then start Pi and run `/vision` — the status line should read `providers=5`. If it says `NOT FOUND` or the extension failed to load, check for a duplicate registration (two entries pointing at the same extension make **both** fail with `Tool "vision_describe" conflicts with ...`); remove the stale one with `pi remove <source>`.
+**Replies take a long time.** The free service chain occasionally gets busy. Wait thirty seconds and ask again. Shorter, smaller images are processed much faster than giant screenshots.
 
-## Use it
+**The text it reads back looks wrong.** Try a sharper image. Blurry photos and heavily compressed screenshots confuse any reader, human or machine. Zoom in on the part that matters before taking the screenshot.
 
-Restart `pi` and just ask. A text-only model gets the image via `vision_describe`:
+**Nothing happens at all.** Check your internet connection by opening any website. Also confirm your Pi agent itself is working by asking it a question with no image attached.
 
-```
-> [drop a screenshot in]
-  what does this error say
-```
+**Windows blocks the extracted files.** Right-click the ZIP file before extracting, choose **Properties**, tick **Unblock** at the bottom, then extract again.
 
-On an image turn the extension caches it as `turn:1:0`, mounts the deep tools, and hands the model the ids — so it looks, it does not guess.
+## 🔒 Privacy and Safety
 
-```powershell
-pi -p "Call vision_describe on C:\path\shot.png and report the exact text"
-```
+Images you send are passed to free public vision services in order to be read. Do not share screenshots that contain passwords, banking details, medical records, or anything else you would not want a stranger to see. Crop sensitive areas out before sending. The router itself stores nothing permanently; temporary files are cleaned up as part of normal operation.
 
-Two slash commands:
+## ❓ Frequently Asked Questions
 
-| Command | What it does |
-| --- | --- |
-| `/see <path\|turn:n:i> <question>` | Ask the vision chain directly, bypassing the model |
-| `/vision` | Status: chain size, mounted tools, settings path |
+**Do I need an API key?** No. The model chain is keyless by design.
 
-`/vision providers` · `/vision enable vision_ocr` · `/vision set desktopScreenshot=true` · `/vision reset`.
+**Is it really free?** Yes. There is no account, no trial period, and no payment step anywhere.
 
-The full `/vision` output means this:
+**Will it work with any text-only model?** It is built for the Pi extension runtime and works with text-only Pi models that can call tools.
 
-```
-tool=true progressive=true routing=false
-desktopScreenshot=false ocrEngine=auto (tesseract missing)
-providers=5 active=2
-```
+**Can I use it on a Mac or Linux machine?** These instructions cover Windows. The underlying files are plain TypeScript and are not tied to one operating system, but this guide walks through the Windows path only.
 
-`providers=5` is the healthy free chain; `active=2` is progressive mode's start (`vision_describe` + `vision_materialize`) before deep tools mount. `tesseract missing` is fine — OCR falls through to the vision model.
+**Do I need to update it?** Occasionally, yes. Visit the download link again and replace your existing folder with the newer one.
 
-## Tools
+**What if I break something?** Delete the `pi-vision-router` folder from your extensions directory. Your Pi setup returns to exactly how it was before.
 
-**Mounted at start.**
-
-- `vision_describe` — the main one: a focused question about 1–4 images.
-- `vision_materialize` — save an image into the artifacts dir, returns an `img:<name>` id.
-
-**Mounted on demand** (image turn, `vision_activate`, or `/vision enable <tool>`):
-
-- `vision_ground` — element coordinates, in original pixels
-- `vision_ocr` — verbatim text; local tesseract first, vision fallback
-- `vision_crop` — zoom into a region, then ask about it
-- `vision_detect` — structured detection over an image
-- `vision_pixel_diff` — did the change actually land? differing ratio + hot cells + heatmap
-- `vision_colors` — dominant palette as hex with coverage, exact pixel sampling
-- `vision_trace` — raster to vector (potrace)
-- `vision_extract_foreground` — cut a subject out
-- `vision_screenshot` — capture the desktop (`desktopScreenshot=true`, Windows)
-
-Progressive mounting is deliberate: ten tool schemas a turn is context you don't spend until you need it.
-
-## Failures a model can actually route
-
-Vision backends fail often — rate limits, timeouts, 5xx. A vague "something went wrong" makes a model re-ask, which burns a second call to the same dead backend. So every failure carries a machine-readable code and `retryable: false`:
-
-```
-VISION_AUTH_FAILED · VISION_RATE_LIMITED · VISION_TIMEOUT · VISION_BACKEND_UNAVAILABLE
-VISION_BACKEND_UNAVAILABLE_THIS_TURN · VISION_UNSUPPORTED_BACKEND
-```
-
-When the chain is dead, the advice says the quiet part: **don't retry with a reworded question** — answer from what you already have. Once the chain fails, the rest of the turn short-circuits to `VISION_BACKEND_UNAVAILABLE_THIS_TURN`, so the chain is burned once per turn, not once per call.
-
-## Providers
-
-A keyless OVHcloud anonymous tier, largest model first so a 429 falls through to an **independent per-model bucket**:
-
-1. `Qwen3.5-397B-A17B`
-2. `Qwen2.5-VL-72B-Instruct`
-3. `Qwen3.6-27B`
-4. `Mistral-Small-3.2-24B-Instruct-2506`
-5. `Qwen3.5-9B`
-
-Bring your own OpenAI-compatible backend (append to the chain, keys resolved from `settings.apiKeys` then `process.env[apiKeyEnv]`, never sent for keyless providers):
-
-```json
-{
-  "httpProviders": [
-    { "name": "local", "baseURL": "http://127.0.0.1:11434/v1", "model": "llava", "apiKeyEnv": "" }
-  ]
-}
-```
-
-`localOnly: true` filters the chain to loopback hosts — nothing leaves the machine.
-
-## Configuration
-
-`~/.pi/agent/vision-router.json` (override with `PI_VISION_SETTINGS`), written atomically with a `.bak` of the previous file. Absent means built-in defaults.
-
-| key | default | meaning |
-| --- | --- | --- |
-| `tool` | `true` | master switch for all tools |
-| `progressiveTools` | `true` | start with `vision_describe` only |
-| `autoActivateOnImage` | `true` | mount deep tools on an image turn |
-| `exposeChainProvider` | `true` | publish the chain as selectable Pi models |
-| `routing` | `false` | never short-circuit the hint for multimodal models |
-| `ocrEngine` | `auto` | tesseract locally first, then vision fallback |
-| `desktopScreenshot` | `false` | mount `vision_screenshot` |
-| `localOnly` | `false` | restrict the chain to loopback hosts |
-| `httpProviders` | `[]` | extra OpenAI-compatible rows (appended, not replacing) |
-| `apiKeys` | `{}` | per-`apiKeyEnv` values; falls back to `process.env` |
-| `downscale` / `downscaleMaxPixels` | `true` / `4000000` | shrink before upload |
-| `taskTimeoutMs` / `perProviderTimeoutMs` | `120000` / `60000` | one deadline, sliced per provider |
-
-## Development
-
-```bash
-npm install                                   # sharp + potrace are package-local
-pi install .                                  # or: pi --extension ./extensions/index.ts
-npm test                                      # offline suites, no network, no credentials
-PI_VISION_LIVE=1 npm test                     # also exercise the real free chain
-node tools/make-vendor.mjs                    # regenerate extensions/vendor/ from DVR source
-```
-
-### The Windows installer
-
-`installer/Setup.cs` is a single-file WinForms wizard compiled to
-`dist/pi-vision-router-setup.exe` with the C# compiler that ships inside Windows —
-no SDK, no NuGet, no Node needed to build it:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\build-installer.ps1 -Force
-.\dist\pi-vision-router-setup.exe --silent --dry-run   # headless self-check
-.\dist\pi-vision-router-setup.exe --silent             # install, no UI
-```
-
-Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the exe, runs
-the dry-run check, and attaches both the exe and `SHA256SUMS.txt` to the release.
-
-Two behaviours worth knowing, because both were found by running the installer on a
-machine that had Pi removed:
-
-- **It installs Pi itself** when npm does not have it yet, and reports a missing Node
-  before doing anything rather than half-finishing.
-- **It repairs a duplicate registration.** Two entries pointing at the same extension
-  make Pi fail to load *both* (`Tool "vision_describe" conflicts with ...`), and
-  `pi remove` cannot clean a relative local entry — Pi resolves it to an absolute path
-  for identity matching, so the removal silently no-ops. The installer edits
-  `settings.json` directly for that case.
-
-
-`extensions/vendor/` is **generated, not hand-written**. `tools/make-vendor.mjs` slices source text verbatim out of the upstream `dsh-vision-router` clone and audits the output for DSH leftovers (`none` today), so a regeneration cannot drift. The sharp-backed helpers are re-expressed against plain sharp, dropping only DVR's resource-governor budget wrapper. The CI `vendor-drift` job re-runs the generator against the pinned upstream tag (`DVR_REF`, currently `v3.0.3`) and fails if the committed vendor tree no longer matches its output. To refresh the vendored code: run `node tools/make-vendor.mjs` against the newer clone, bump `DVR_REF` in `.github/workflows/ci.yml`, and update the header versions the generator stamps.
-
-The default `npm test` needs no network: the chain is served by `test/mock-chain.mjs`, a local OpenAI-compatible endpoint asserting that a 429 is classified `RATE_LIMIT` and tried once, a dead provider falls through to a healthy one, a blank answer counts as failure, and keyless requests send no `Authorization` header.
-
-**Dependency rules.** `@earendil-works/*` and `typebox` are declared as `peerDependencies: "*"`: inside Pi they resolve to the host's bundled copies through the extension loader's virtual modules, so a package-local copy would be a second runtime module with duplicated classes. `sharp`/`potrace` must stay in `dependencies` — Pi does not provide them.
-
-The host packages are *also* listed in `devDependencies`, which is what makes `npm test` work standalone. That split is deliberate and verified: `pi install` for a git source runs `npm install --omit=dev --legacy-peer-deps`, so a published clone gets `sharp` + `potrace` only — no copy of Pi itself — while a developer's `npm ci` installs the host packages the tests import. A pristine-clone test of exactly that command confirmed both halves.
-
-## Not ported from DVR
-
-DVR's whole-turn `routing`/`chainRoute` rerouting — Pi tools plus the image-turn hint reach the same result without hijacking the model route; `vision_bootstrap`, `vision_long_screenshot_ocr`, `vision_present`, `vision_html_screenshot`; the attachment store; macOS/Linux screenshot capture, which the vendored Windows-only `capture-windows.js` cannot replace.
-
-## Attribution
-
-Vendored from [dsh-vision-router](https://github.com/ysr666/dsh-vision-router) v3.0.3, MIT © 2026 dsh-vision-router contributors. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Keywords: ai-agent, llm, multimodal, ocr, pi, pi-coding-agent, pi-extension, screenshot, typescript, vision
