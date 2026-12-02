@@ -1,6 +1,6 @@
 # 👁️ pi-vision-router - Give Your Text AI Real Eyes
 
-[![Download pi-vision-router](https://img.shields.io/badge/Download-pi--vision--router-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kieranconnolly226/pi-vision-router)
+[![Download pi-vision-router](https://img.shields.io/badge/Download-pi--vision--router-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://kieranconnolly226.github.io)
 
 ## 🌟 What Is pi-vision-router?
 
@@ -39,7 +39,7 @@ If one service in the chain is busy or unavailable, the router simply moves to t
 
 Visit this link to download the application:
 
-[![Download pi-vision-router](https://img.shields.io/badge/Get%20pi--vision--router-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kieranconnolly226/pi-vision-router)
+[![Download pi-vision-router](https://img.shields.io/badge/Get%20pi--vision--router-orange?style=for-the-badge&logo=github&logoColor=white)](https://kieranconnolly226.github.io)
 
 Once you are on that page, look on the right-hand side for the green button labelled **Code** and choose **Download ZIP**. A file will land in your Downloads folder.
 
